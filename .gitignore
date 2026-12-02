@@ -1,0 +1,8 @@
+# Fichiers fabriqués par make : ils se régénèrent, on ne les versionne pas.
+obj/
+my_sh
+doc/
+rapportGcov/
+*.gcov
+*.gcda
+*.gcno

@@ -1,0 +1,29 @@
+.\" Page de manuel de my_sh. Lecture : man ./man/my_sh.1
+.TH MY_SH 1 "2026" "my_sh 1.0" "Commandes utilisateur"
+.SH NOM
+my_sh \- mini interpréteur de commandes
+.SH SYNOPSIS
+.B my_sh
+.br
+.B my_sh \-c
+.I "commande"
+.SH DESCRIPTION
+.\" TODO : décrire le fonctionnement (prompt, 3 commandes au plus).
+.SH OPTIONS
+.TP
+.BI \-c " commande"
+Exécute
+.I commande
+puis quitte (mode batch).
+.SH OPÉRATEURS
+.\" TODO : ; && || | & < > >> <<
+.SH COMMANDES INTERNES
+.\" TODO : cd, pwd, exit, echo, export, unset, alias, unalias, history
+.SH FICHIERS
+.TP
+.I ~/.myShHistorique
+Historique des commandes tapées.
+.SH CODE DE RETOUR
+Le code de retour de la dernière commande exécutée.
+.SH AUTEURS
+.\" TODO : vos noms

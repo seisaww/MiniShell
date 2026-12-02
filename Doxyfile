@@ -1,0 +1,12 @@
+# Configuration minimale de doxygen pour my_sh (make doc)
+PROJECT_NAME           = "my_sh"
+PROJECT_BRIEF          = "Mini-shell - Système d'exploitation avancé"
+OUTPUT_DIRECTORY       = doc
+OUTPUT_LANGUAGE        = French
+INPUT                  = include src
+FILE_PATTERNS          = *.c *.h
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+OPTIMIZE_OUTPUT_FOR_C  = YES
