@@ -35,11 +35,9 @@
  * « où il en est » et décide de ce qu'il fait du caractère lu.
  */
 typedef enum {
-    EtatEntreMots,          /**< On saute des espaces, aucun mot en cours. */
-    EtatDansMot,            /**< On accumule les caractères d'un mot. */
-    EtatGuillemetsSimples,  /**< Entre '...' : tout est pris tel quel. */
-    EtatGuillemetsDoubles,  /**< Entre "..." : espaces et opérateurs gardés. */
-    EtatOperateur           /**< On lit un opérateur : & | ; < > */
+    EtatEntreMots,  /**< On saute des espaces, aucun mot en cours. */
+    EtatDansMot,    /**< On accumule les caractères d'un mot. */
+    EtatOperateur   /**< On lit un opérateur : & | ; < > */
 } Etat;
 
 /** @brief Nature d'un jeton produit par l'automate. */
@@ -111,9 +109,8 @@ typedef struct {
 
 /** @brief Ce que le shell doit retenir d'une ligne à l'autre. */
 typedef struct {
-    int   dernierCode;           /**< Code retour de la dernière commande ($?). */
+    int   dernierCode;           /**< Code retour de la dernière commande (pour && et ||). */
     int   quitter;               /**< Mis à 1 par la commande interne exit. */
-    int   modeBatch;             /**< 1 si lancé avec -c. */
     Alias lesAlias[NbMaxAlias];  /**< Table des alias. */
     int   nbAlias;               /**< Nombre d'alias dans la table. */
 } Shell;

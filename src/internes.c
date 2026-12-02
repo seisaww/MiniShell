@@ -1,16 +1,14 @@
 /**
  * @file internes.c
- * @brief Commandes internes (FM03, FM06, FM07, FM04).
+ * @brief Commandes internes (FM03, FM06, FM07).
  * @author Personne B
  */
 #include "internes.h"
 #include "alias.h"
-#include "historique.h"
 
 int estInterne(const char *unNom)
 {
-    /* TODO (B) : comparer unNom à cd, pwd, exit, echo, export,
-     * unset, alias, unalias, history. */
+    /* TODO (B) : comparer unNom à cd, pwd, exit, echo, export, alias. */
     (void)unNom;
     return 0;
 }
@@ -22,9 +20,8 @@ int executerInterne(Shell *leShell, Commande *uneCommande)
      *   pwd     -> getcwd
      *   exit    -> leShell->quitter = 1
      *   echo    -> afficher les arguments séparés par un espace
-     *   export  -> setenv ; unset -> unsetenv
-     *   alias / unalias -> interneAlias / interneUnalias (A)
-     *   history -> interneHistory (A) */
+     *   export  -> setenv
+     *   alias   -> interneAlias (A) */
     (void)leShell;
     (void)uneCommande;
     return 1;

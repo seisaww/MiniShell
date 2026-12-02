@@ -25,14 +25,6 @@ char *remplacerAlias(const Shell *leShell, const char *unTexte);
 int interneAlias(Shell *leShell, const Commande *uneCommande);
 
 /**
- * @brief Commande interne « unalias » : supprime un alias.
- * @param leShell      État du shell.
- * @param uneCommande  Commande dont arguments[0] vaut "unalias".
- * @return 0 si succès, 1 si l'alias n'existe pas.
- */
-int interneUnalias(Shell *leShell, const Commande *uneCommande);
-
-/**
  * @brief Libère la table des alias à la fermeture du shell.
  * @param leShell  État du shell.
  */

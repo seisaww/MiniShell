@@ -10,7 +10,7 @@
 
 /**
  * @brief Analyse une ligne : découpage en jetons puis remplissage de la Ligne.
- * @param unTexte   Ligne déjà passée par les alias et les variables.
+ * @param unTexte   Ligne déjà passée par les alias.
  * @param uneLigne  Structure à remplir (mise à zéro par la fonction).
  * @return 0 si la ligne est correcte, -1 si erreur de syntaxe
  *         (opérateur sans commande, plus de 3 commandes, < sans fichier...).

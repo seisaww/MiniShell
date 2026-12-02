@@ -19,12 +19,6 @@ int historiqueAjouter(const char *unTexte)
     return 0;
 }
 
-int interneHistory(void)
-{
-    /* TODO (A) : relire le fichier et afficher les lignes numérotées. */
-    return 1;
-}
-
 void historiqueFermer(void)
 {
     /* TODO (A) : close. */

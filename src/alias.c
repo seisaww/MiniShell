@@ -22,14 +22,6 @@ int interneAlias(Shell *leShell, const Commande *uneCommande)
     return 1;
 }
 
-int interneUnalias(Shell *leShell, const Commande *uneCommande)
-{
-    /* TODO (A) */
-    (void)leShell;
-    (void)uneCommande;
-    return 1;
-}
-
 void libererAlias(Shell *leShell)
 {
     for (int i = 0; i < leShell->nbAlias; i++) {

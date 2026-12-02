@@ -21,12 +21,6 @@ int historiqueOuvrir(void);
  */
 int historiqueAjouter(const char *unTexte);
 
-/**
- * @brief Commande interne « history » : affiche les lignes numérotées.
- * @return 0 si succès, 1 si erreur.
- */
-int interneHistory(void);
-
 /** @brief Ferme le fichier d'historique. */
 void historiqueFermer(void);
 

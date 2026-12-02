@@ -4,10 +4,9 @@
  * @author Personne A et Personne B
  *
  * Pour chaque ligne, le shell enchaîne :
- *   1. remplacerAlias     (alias.c)
- *   2. remplacerVariables (variables.c)
- *   3. analyserLigne      (analyse.c)    -> phase 1 : évaluation
- *   4. executerLigne      (execution.c)  -> phases 2 et 3 : exécution, résultat
+ *   1. remplacerAlias (alias.c)
+ *   2. analyserLigne  (analyse.c)    -> phase 1 : évaluation
+ *   3. executerLigne  (execution.c)  -> phases 2 et 3 : exécution, résultat
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,11 +14,9 @@
 
 #include "typedef.h"
 #include "alias.h"
-#include "variables.h"
 #include "analyse.h"
 #include "execution.h"
 #include "historique.h"
-#include "signaux.h"
 
 #define Invite "my_sh> "  /**< Texte du prompt. */
 
@@ -38,14 +35,13 @@ static int estVide(const char *unTexte)
 }
 
 /**
- * @brief Fait passer une ligne par les 4 étapes, de l'alias à l'exécution.
+ * @brief Fait passer une ligne par les 3 étapes, de l'alias à l'exécution.
  * @param leShell  État du shell.
  * @param unTexte  Ligne tapée (ou reçue avec -c).
  */
 static void traiterTexte(Shell *leShell, const char *unTexte)
 {
     char *texteSansAlias;
-    char *texteSansVariables;
     Ligne uneLigne;
 
     if (estVide(unTexte))
@@ -56,20 +52,14 @@ static void traiterTexte(Shell *leShell, const char *unTexte)
         perror("my_sh: alias");
         return;
     }
-    texteSansVariables = remplacerVariables(leShell, texteSansAlias);
-    free(texteSansAlias);
-    if (texteSansVariables == NULL) {
-        perror("my_sh: variables");
-        return;
-    }
 
-    if (analyserLigne(texteSansVariables, &uneLigne) == 0) {
+    if (analyserLigne(texteSansAlias, &uneLigne) == 0) {
         leShell->dernierCode = executerLigne(leShell, &uneLigne);
         libererLigne(&uneLigne);
     } else {
-        leShell->dernierCode = 2;  /* comme bash pour une erreur de syntaxe */
+        leShell->dernierCode = 2;  /* erreur de syntaxe */
     }
-    free(texteSansVariables);
+    free(texteSansAlias);
 }
 
 /**
@@ -115,10 +105,8 @@ int main(int argc, char *argv[])
     Shell leShell;
 
     memset(&leShell, 0, sizeof(leShell));
-    signauxInstallerShell();
 
     if (argc == 3 && strcmp(argv[1], "-c") == 0) {
-        leShell.modeBatch = 1;
         traiterTexte(&leShell, argv[2]);
     } else if (argc == 1) {
         if (historiqueOuvrir() == -1)

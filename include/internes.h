@@ -1,7 +1,7 @@
 /**
  * @file internes.h
- * @brief Commandes internes (FM03) : cd, pwd, exit, echo, export, unset,
- *        et aiguillage vers alias, unalias, history.
+ * @brief Commandes internes : cd, pwd, exit, echo (FM03),
+ *        export (FM06) et alias (FM07).
  * @author Personne B
  *
  * Une commande interne s'exécute DANS LE PÈRE, sans fork :

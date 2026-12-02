@@ -13,8 +13,8 @@ make              # compile et crée ./my_sh
 ./my_sh -c "ls"   # mode batch : exécute la ligne puis quitte
 ```
 
-Autres cibles : `make debug`, `make coverage` (rapport gcov), `make doc` (doxygen),
-`make man`, `make clean`, `make fclean`, `make re`.
+Autres cibles : `make coverage` (rapport gcov), `make doc` (doxygen), `make clean`.
+Page de manuel : `man ./man/my_sh.1`.
 
 ## Organisation
 

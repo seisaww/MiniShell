@@ -2,13 +2,9 @@
 #  Makefile de my_sh (CT01)
 #
 #  make            compile le shell
-#  make debug      compile avec les symboles de débogage (gdb, valgrind)
-#  make coverage   compile pour gcov, lance les tests, produit le rapport
-#  make doc        génère la documentation doxygen dans doc/
-#  make man        affiche la page de manuel
-#  make clean      supprime les fichiers objets
-#  make fclean     supprime tout ce qui a été généré
-#  make re         recompile tout
+#  make coverage   compile pour gcov, lance les tests, produit le rapport (CTO02)
+#  make doc        génère la documentation doxygen dans doc/ (CTO01)
+#  make clean      supprime tout ce qui a été généré
 # ------------------------------------------------------------------
 
 NOM      = my_sh
@@ -25,7 +21,7 @@ CC       = gcc
 CFLAGS   = -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=200809L -I$(DossierEntetes)
 LDFLAGS  =
 
-.PHONY: all debug coverage doc man clean fclean re
+.PHONY: all coverage doc clean
 
 all: $(NOM)
 
@@ -42,14 +38,11 @@ $(DossierObjets):
 
 -include $(DEPENDS)
 
-debug: CFLAGS += -g -O0 -DDEBUG
-debug: fclean $(NOM)
-
 # Couverture : on recompile avec --coverage, on lance les tests,
 # puis gcov écrit un fichier .gcov par source dans obj/.
 coverage: CFLAGS  += --coverage -O0
 coverage: LDFLAGS += --coverage
-coverage: fclean $(NOM)
+coverage: clean $(NOM)
 	./tests/lancerTests.sh ./$(NOM)
 	gcov -o $(DossierObjets) $(SOURCES)
 	mkdir -p rapportGcov && mv *.gcov rapportGcov/
@@ -57,13 +50,5 @@ coverage: fclean $(NOM)
 doc:
 	doxygen Doxyfile
 
-man:
-	man ./man/$(NOM).1
-
 clean:
-	rm -rf $(DossierObjets)
-
-fclean: clean
-	rm -rf $(NOM) doc rapportGcov *.gcov
-
-re: fclean all
+	rm -rf $(DossierObjets) $(NOM) doc rapportGcov *.gcov
