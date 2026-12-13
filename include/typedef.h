@@ -57,7 +57,7 @@ typedef enum {
 /** @brief Un jeton : sa nature, et son texte quand c'est un mot. */
 typedef struct {
     TypeJeton type;   /**< Nature du jeton. */
-    char     *texte;  /**< Texte alloué (JetonMot), NULL sinon. */
+    char *texte; /**< Texte alloué du jeton (mot ou opérateur). */
 } Jeton;
 
 /* ------------------------------------------------------------------ */
