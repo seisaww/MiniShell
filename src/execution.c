@@ -28,6 +28,10 @@ static int executerCommande(Shell *leShell, Commande *uneCommande)
     }
     
     if (leRetourFork == 0){
+         if (appliquerRedirections(uneCommande) == -1) 
+         {
+            exit(1);
+        }
         execvp(uneCommande->arguments[0], uneCommande->arguments);
         perror(uneCommande->arguments[0]);
         exit(127);
