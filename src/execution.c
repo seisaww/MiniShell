@@ -11,10 +11,8 @@
 #include <stdlib.h> 
 #include <sys/wait.h>
 
-
-int executerLigne(Shell *leShell, Ligne *uneLigne)
+static int executerCommande(Shell *leShell, Commande *uneCommande)
 {
-    Commande *uneCommande = &uneLigne->commandes[0];
     pid_t leRetourFork;
     int unStatut;
 
@@ -39,6 +37,34 @@ int executerLigne(Shell *leShell, Ligne *uneLigne)
         return 1;
     }
     return WEXITSTATUS(unStatut);
+}
+
+
+int executerLigne(Shell *leShell, Ligne *uneLigne)
+{
+    int unCode = 0;
+
+    for (int i = 0; i < uneLigne->nbCommandes; i++) 
+    {
+
+        if (i > 0) 
+        {
+            if (uneLigne->liens[i - 1] == LienEt && unCode != 0) // lancer la 2e commande seulement si la 1ere a réussi
+            {
+                continue;
+            } 
+
+            if (uneLigne->liens[i - 1] == LienOu && unCode == 0) // lancer la 2e commande seulement si la 1ere a échoué
+            {
+                continue;
+            }
+        }
+
+        unCode = executerCommande(leShell, &uneLigne->commandes[i]);
+    }
+
+    return unCode;
+    
 }
     
    
