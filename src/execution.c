@@ -11,31 +11,27 @@
 #include <stdlib.h> 
 #include <sys/wait.h>
 
-static int executerCommande(Shell *leShell, Commande *uneCommande)
+static int executerExterne(Commande *uneCommande)
 {
     pid_t leRetourFork;
     int unStatut;
 
-    if (estInterne(uneCommande->arguments[0])){
-        return executerInterne(leShell, uneCommande);
-    }
-
     leRetourFork = fork();
 
-    if (leRetourFork == -1){
+    if (leRetourFork == -1) {
         perror("fork");
         return 1;
     }
-    
-    if (leRetourFork == 0){
-         if (appliquerRedirections(uneCommande) == -1) 
-         {
+
+    if (leRetourFork == 0) {
+        if (appliquerRedirections(uneCommande) == -1) {
             exit(1);
         }
         execvp(uneCommande->arguments[0], uneCommande->arguments);
         perror(uneCommande->arguments[0]);
         exit(127);
-    } 
+    }
+
     if (waitpid(leRetourFork, &unStatut, 0) == -1) {
         perror("waitpid");
         return 1;
@@ -43,6 +39,33 @@ static int executerCommande(Shell *leShell, Commande *uneCommande)
     return WEXITSTATUS(unStatut);
 }
 
+static int executerInterneRedirigee(Shell *leShell, Commande *uneCommande)
+{
+    int unCode = 1;
+    int uneSauvegardeEntree = dup(0);
+    int uneSauvegardeSortie = dup(1);
+
+    if (appliquerRedirections(uneCommande) == 0) 
+    {
+        unCode = executerInterne(leShell, uneCommande);
+    }
+
+    fflush(stdout);
+    dup2(uneSauvegardeEntree, 0);
+    dup2(uneSauvegardeSortie, 1);
+    close(uneSauvegardeEntree);
+    close(uneSauvegardeSortie);
+
+    return unCode;
+}
+
+static int executerCommande(Shell *leShell, Commande *uneCommande)
+{
+    if (estInterne(uneCommande->arguments[0])) {
+        return executerInterneRedirigee(leShell, uneCommande);
+    }
+    return executerExterne(uneCommande);
+}
 
 int executerLigne(Shell *leShell, Ligne *uneLigne)
 {
