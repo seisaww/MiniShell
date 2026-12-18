@@ -147,7 +147,7 @@ static int executerTubes(Shell *leShell, Ligne *uneLigne, int leDebut, int laFin
     return attendreFils(lesPid, laFin - leDebut + 1);
 }
 
-int executerLigne(Shell *leShell, Ligne *uneLigne)
+int executerLigneAuPremierPlan(Shell *leShell, Ligne *uneLigne)
 {
     int unCode = 0;
 
@@ -174,6 +174,33 @@ int executerLigne(Shell *leShell, Ligne *uneLigne)
     }
 
     return unCode;
+}
+
+int executerLigne(Shell *leShell, Ligne *uneLigne)
+{
+    pid_t lePid;
+
+    while (waitpid(-1, NULL, WNOHANG) > 0) { }
+
+    if (uneLigne->arrierePlan != 1) {
+        return executerLigneAuPremierPlan(leShell, uneLigne);
+    }
+
+    lePid = fork();
+
+    if (lePid == -1)
+    {
+        perror("fork");
+        return 1;
+    }
+
+    if (lePid == 0)
+    {
+        exit(executerLigneAuPremierPlan(leShell, uneLigne));
+    }
+
+    printf("[%d]\n", lePid);
+    return 0;
 }
    
 
